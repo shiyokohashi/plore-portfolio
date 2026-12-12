@@ -221,7 +221,7 @@ q{quotes:"“" "”"}
 .bars span{grid-column:1/-1;font-size:14px}
 .bars i{height:14px;border-radius:7px;display:block}
 .bars b{font:700 15px var(--disp);text-align:right}
-.note{font-size:13px!important;color:var(--muted)!important}
+.score .note,.finds .note{font-size:13px!important;color:var(--muted)!important}
 blockquote{margin:0;font:700 1.15rem/1.35 var(--disp);border-left:4px solid var(--coral);padding-left:14px}
 .verdict{margin-top:24px;background:var(--ink);color:var(--paper);border-radius:28px;padding:clamp(24px,4vw,44px)}
 .verdict h3{font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.1}
@@ -751,9 +751,9 @@ gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();s
 
 const hdr=document.getElementById('top');
 const hero=document.getElementById('hero');
-const heroObs=new IntersectionObserver(([e])=>hdr.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'});
-heroObs.observe(hero);
 const links=[...hdr.querySelectorAll('nav a')];
+const heroObs=new IntersectionObserver(([e])=>{hdr.classList.toggle('solid',!e.isIntersecting);if(e.isIntersecting)links.forEach(a=>a.classList.remove('on'))},{rootMargin:'-60px 0px 0px 0px'});
+heroObs.observe(hero);
 const secObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)secObs.observe(s)});
 }
