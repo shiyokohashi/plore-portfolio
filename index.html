@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plore · COGS 123 portfolio</title>
+<meta name="description" content="plore: a weekly bucket list of real-world challenges for your friend group. A COGS 123 Social Computing project by Thayer Bernier, Shiyo Ohashi and Adwin Sujin.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--coral:#ff684a;--ink:#171719;--paper:#f8f6f0;--lime:#e5ff65;--lav:#bdaaff;--muted:#5f5c56;--line:#e3dfd4;
+--disp:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;--sans:'DM Sans',ui-sans-serif,system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--hand:'Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);margin:0}
+h2{font-weight:700;letter-spacing:-.04em;line-height:.95;text-transform:uppercase;font-size:clamp(2.3rem,5.4vw,4.4rem)}
+h3{font-weight:700;font-size:1.45rem;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+section{padding:clamp(64px,10vw,112px) 0}
+.kick{font:500 12px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.dot{color:var(--coral)}
+.lede{font-size:1.15rem;color:#3d3b37;max-width:66ch;margin-top:22px}
+.prose p+p{margin-top:14px}
+.prose{max-width:68ch;color:#33312d}
+.hand{font-family:var(--hand);font-weight:700}
+.card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 1px 0 rgba(23,23,25,.04),0 14px 34px -22px rgba(23,23,25,.4)}
+.grid2{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.grid3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.todo{display:inline-block;background:var(--lime);border:1.5px dashed var(--ink);border-radius:8px;padding:1px 8px;font:500 13px/1.6 var(--mono);color:var(--ink)}
+.pol{background:#fff;padding:12px 12px 16px;box-shadow:0 18px 40px -18px rgba(23,23,25,.45)}
+.pol figcaption{font-family:var(--hand);font-weight:700;font-size:1.05rem;margin-top:10px;line-height:1.2}
+figure{margin:0}
+.sticky{background:var(--lime);font-family:var(--hand);font-weight:700;padding:12px 16px;box-shadow:0 8px 20px -8px rgba(0,0,0,.35);display:inline-block}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .25s,color .25s;color:var(--paper)}
+header.solid{background:rgba(248,246,240,.9);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.logo{font:700 28px/1 var(--disp);letter-spacing:-.04em;text-decoration:none;display:inline-flex;align-items:baseline}
+.logo i{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--coral);margin-left:.04em}
+header nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+header nav a{flex:none;text-decoration:none;font-size:13px;font-weight:500;padding:7px 12px;border-radius:99px;opacity:.75}
+header nav a:hover,header nav a.on{opacity:1}
+header nav a.on{background:currentColor}
+header nav a.on span{color:var(--paper)}
+header.solid nav a.on span{color:var(--paper)}
+header:not(.solid) nav a.on span{color:var(--ink)}
+@media(max-width:820px){header nav{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;color:var(--paper);overflow:hidden;padding:0;display:flex;background:var(--ink)}
+.hero .sky{position:absolute;inset:0;background:radial-gradient(85% 62% at 70% 38%,#ffb36b 0%,#ff684a 24%,#8c3a4f 48%,#2a1a2e 70%,#171719 90%)}
+.hero .sun{position:absolute;top:26%;left:70%;width:130px;height:130px;margin-left:-65px;border-radius:50%;background:#ffe1a8;filter:blur(14px)}
+.hero svg.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:30%;fill:var(--ink)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:end;width:100%;padding-top:110px;padding-bottom:64px}
+.hero .note{font-family:var(--hand);font-weight:700;font-size:1.5rem;line-height:1.1;transform:rotate(-6deg);display:inline-block;opacity:.92}
+.hero .mark{font:700 clamp(5rem,15vw,10.5rem)/.85 var(--disp);letter-spacing:-.05em;margin-top:26px;display:flex;align-items:baseline}
+.hero .mark i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--coral);margin-left:.03em}
+.hero .tag{font:500 13px/1.7 var(--mono);letter-spacing:.32em;text-transform:uppercase;opacity:.85;margin-top:14px}
+.hero h1{font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700;line-height:1.25;margin-top:30px;max-width:30ch}
+.hero .sub{opacity:.78;margin-top:10px;max-width:52ch}
+.team{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.team li{display:flex;align-items:center;gap:8px;background:rgba(248,246,240,.12);backdrop-filter:blur(6px);border-radius:99px;padding:4px 14px 4px 4px;font-size:14px}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--disp)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;background:var(--paper);color:var(--ink);border:0}
+.btn.coral{background:var(--coral);color:#fff}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.phones{position:relative;height:min(78svh,660px);min-height:440px}
+.phone{position:absolute;width:44%;aspect-ratio:786/1596;border-radius:34px;overflow:hidden;border:7px solid #0c0c0d;background:#0c0c0d;box-shadow:0 40px 80px -30px rgba(0,0,0,.75)}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phones .p1{left:0;top:12%;transform:rotate(-8deg)}
+.phones .p2{left:28%;top:0;z-index:2}
+.phones .p3{right:0;top:14%;transform:rotate(7deg)}
+.phones .sticky{position:absolute;z-index:3;left:4%;bottom:2%;transform:rotate(-5deg);color:var(--ink)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:96px}.hero .sun{top:auto;bottom:24%;left:50%}.hero .sky{background:radial-gradient(120% 50% at 50% 78%,#ffb36b 0%,#ff684a 22%,#8c3a4f 46%,#2a1a2e 70%,#171719 92%)}.phones{height:auto;min-height:0;aspect-ratio:1/1;max-width:520px;width:100%;margin:10px auto 0}}
+
+/* jump row */
+.jump{background:var(--ink);color:var(--paper);padding:0}
+.jump .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(50%,210px),1fr))}
+.jump a{padding:22px 20px;text-decoration:none;display:block;border-top:1px solid #2c2c31;border-left:1px solid #2c2c31}
+.jump a:first-child{border-left:0}
+@media(max-width:600px){.jump a{padding:16px 12px}.jump a:nth-child(odd){border-left:0}}
+.jump b{display:block;font:700 1.1rem var(--disp)}
+.jump span{font-size:14px;opacity:.65}
+.jump a:hover{background:#222226}
+
+/* at a glance */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:44px}
+.glance dt{font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--coral)}
+.glance dd{margin:8px 0 0;font-size:15.5px;color:#3a3834}
+
+/* setting */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.stack-pols{position:relative;display:flex;gap:6%;justify-content:center;max-width:520px;margin:0 auto;width:100%}
+.stack-pols .phone{position:static;width:47%;box-shadow:0 30px 60px -30px rgba(23,23,25,.55)}
+.stack-pols .phone:first-child{transform:rotate(-4deg)}
+.stack-pols .phone:nth-child(2){transform:rotate(4deg);margin-top:48px}
+.stack-pols .sticky{position:absolute;right:0;top:-14px;transform:rotate(6deg)}
+.quote{font:700 clamp(1.3rem,2.3vw,1.7rem)/1.3 var(--disp);margin-top:34px;max-width:32ch}
+
+/* challenge */
+.duo{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:44px}
+.duo>div{border-radius:28px;padding:34px}
+.duo .k{font:500 12px var(--mono);letter-spacing:.25em;text-transform:uppercase}
+.duo h3{font-size:clamp(1.5rem,2.4vw,2rem);margin-top:12px}
+.duo p{margin-top:16px}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .k{color:var(--lime)}
+.dark p{color:rgba(248,246,240,.78)}
+.coralbox{background:var(--coral);color:#fff}
+.coralbox .k{color:rgba(255,255,255,.75)}
+
+/* compare */
+.cmp{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:34px}
+.cmp>div{border-radius:20px;padding:22px}
+.cmp ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px;font-size:15.5px}
+.cmp li{display:flex;gap:10px}
+.cmp .no{border:2px dashed #cfcabd;color:var(--muted)}
+.cmp .yes{background:var(--lime);font-weight:500}
+.cmp .yes li::before{content:"✓";color:var(--coral);font-weight:800}
+.cmp .no li::before{content:"×";font-weight:700}
+.tik{display:flex;gap:16px;justify-content:center;position:relative;padding-bottom:40px}
+.tik .pol{width:46%}
+.tik .pol:first-child{transform:rotate(-4deg)}
+.tik .pol:nth-child(2){transform:rotate(3deg);margin-top:40px}
+.tik p{position:absolute;bottom:0;left:50%;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;color:var(--muted);font-size:1.15rem}
+
+/* prototype gallery */
+.proto{background:radial-gradient(60% 70% at 50% 30%,#fff 0%,#f6f3ec 55%,#ece8df 100%)}
+.gal{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px clamp(16px,4vw,32px) 28px;margin-top:0;scrollbar-width:thin}
+.gal figure{flex:none;width:min(250px,68vw);scroll-snap-align:start}
+.gal .phone{position:static;width:100%;border-width:6px;border-radius:30px;box-shadow:0 26px 50px -26px rgba(23,23,25,.55)}
+.gal figcaption{margin-top:14px}
+.gal figcaption b{font:700 1.05rem var(--disp);display:block}
+.gal figcaption span{font-size:14.5px;color:var(--muted);display:block;margin-top:3px}
+.galnav{display:flex;gap:10px;justify-content:flex-end}
+.galnav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:18px;cursor:pointer}
+.galnav button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.head-row{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.feat{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:30px}
+.feat .card{display:flex;gap:16px;padding:20px}
+.feat .n{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:700 15px var(--disp)}
+.feat b{font-weight:600}
+.feat p{font-size:15px;color:var(--muted);margin-top:3px}
+
+.play{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center;margin-top:40px}
+.live{width:min(390px,calc(100vw - 32px));height:780px;border:9px solid #0c0c0d;border-radius:46px;overflow:hidden;background:var(--paper);box-shadow:0 40px 80px -36px rgba(23,23,25,.6)}
+.live iframe{width:100%;height:100%;border:0;display:block}
+.try{padding-left:22px;margin:18px 0 0;max-width:56ch}.try li+li{margin-top:12px}.try li::marker{font:700 1rem var(--disp);color:var(--coral)}
+button.btn{cursor:pointer;font-family:inherit}
+@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}.live{margin:0 auto;height:700px}}
+/* session */
+.session{background:var(--ink);color:var(--paper)}
+.session .kick{color:rgba(248,246,240,.55)}
+.session .lede{color:rgba(248,246,240,.78)}
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:2px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid #2c2c31}
+.steps .t{font:500 13px/1.6 var(--mono);color:var(--lime)}
+.steps b{font:700 1.1rem var(--disp)}
+.steps p{color:rgba(248,246,240,.7);font-size:15.5px;margin-top:4px}
+@media(max-width:600px){.steps li{grid-template-columns:1fr;gap:4px}}
+.levels{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:40px}
+.levels>div{border-radius:20px;padding:22px;background:#222226}
+.levels .xp{font:700 2.2rem/1 var(--disp)}
+.levels .xp small{font-size:1rem;opacity:.6}
+.levels p{font-size:15px;color:rgba(248,246,240,.72);margin-top:10px}
+.levels .q{font-family:var(--hand);font-weight:700;font-size:1rem;color:var(--paper);margin-top:12px;line-height:1.3}
+.woz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px}
+@media(max-width:800px){.woz{grid-template-columns:1fr}}
+.woz>div{border-radius:22px;padding:26px;background:#222226}
+.woz h3{font-size:1.25rem}
+.woz p{color:rgba(248,246,240,.74);font-size:15.5px;margin-top:10px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center;font-size:14px}
+.flow span{background:#2f2f34;border-radius:99px;padding:6px 12px}
+.flow i{font-style:normal;opacity:.5}
+
+/* reveal */
+.rev{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:40px}
+.rev .card h3{font-size:1.2rem}
+.rev .card p{font-size:15.5px;color:#3a3834;margin-top:10px}
+.rev .tag{display:inline-block;font:500 11.5px var(--mono);letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:14px}
+.observed{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--muted)}
+
+.talk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:36px;align-items:center;background:var(--ink);color:var(--paper);border-radius:28px;padding:clamp(20px,3vw,36px)}
+.talk .kick{color:rgba(248,246,240,.55)}.talk .prose{color:rgba(248,246,240,.75)}
+.talkh{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.15}
+.talk video{width:100%;aspect-ratio:1710/1108;border-radius:16px;background:#000;display:block}
+@media(max-width:900px){.talk{grid-template-columns:1fr}}
+.score{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:40px}
+.score h3{font-size:1.15rem}
+.sm{font-size:14.5px;color:var(--muted);margin-top:4px}
+.pair{display:grid;gap:12px;margin:16px 0 10px}
+.pair div{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:4px 10px;align-items:center}
+.pair span{grid-column:1/-1;font-size:14px}
+.pair i{height:18px;border-radius:9px;display:block}
+.pair b{font:700 1.2rem var(--disp);text-align:right}
+.finds{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:20px}
+.wants{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:20px}
+.wants>div{background:#fff;border-radius:22px;padding:26px;box-shadow:0 14px 34px -22px rgba(23,23,25,.4)}
+.wants h3{font-size:1.2rem}
+.wants .bars{margin-top:14px}
+.chips{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--lime);border-radius:99px;padding:6px 14px;font-size:14.5px;font-weight:500}
+q{quotes:"“" "”"}
+.finds .card{display:flex;flex-direction:column;gap:12px}
+.finds p{font-size:15.5px;color:#3a3834}
+.fn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 16px var(--disp)}
+.qq{font-size:14.5px!important;color:var(--muted)!important}
+.bars{display:grid;gap:10px}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:4px 10px;align-items:center}
+.bars span{grid-column:1/-1;font-size:14px}
+.bars i{height:14px;border-radius:7px;display:block}
+.bars b{font:700 15px var(--disp);text-align:right}
+.note{font-size:13px!important;color:var(--muted)!important}
+blockquote{margin:0;font:700 1.15rem/1.35 var(--disp);border-left:4px solid var(--coral);padding-left:14px}
+.verdict{margin-top:24px;background:var(--ink);color:var(--paper);border-radius:28px;padding:clamp(24px,4vw,44px)}
+.verdict h3{font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.1}
+.verdict .prose{color:rgba(248,246,240,.78);margin-top:16px;max-width:75ch}
+/* theory */
+.theory{background:#efe9ff}
+.cm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:40px;align-items:start}
+@media(max-width:900px){.cm{grid-template-columns:1fr}}
+.curve{background:#fff;border-radius:24px;padding:24px}
+.curve svg{width:100%;height:auto;display:block}
+.curve p{font-size:14.5px;color:var(--muted);margin-top:8px}
+.concepts{display:grid;gap:14px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.concepts .card{padding:22px}
+.concepts h3{font-size:1.1rem}
+.concepts .src{font:500 12.5px var(--mono);color:#6a4fd6;margin-top:4px}
+.concepts p{font-size:15px;color:#3a3834;margin-top:10px}
+.concepts .in{margin-top:10px;font-size:14.5px;background:var(--paper);border-radius:12px;padding:10px 12px}
+.concepts .in b{color:var(--coral)}
+
+/* process */
+.tl{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;position:relative;padding-bottom:34px}
+.tl li::before{content:"";position:absolute;left:25px;top:52px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .b{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:700 18px var(--disp)}
+.tl h3{font-size:1.25rem;margin-top:12px}
+.tl p{color:#3a3834;font-size:15.5px;margin-top:6px;max-width:70ch}
+.ideas{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:20px}
+.ideas .pol:nth-child(odd){transform:rotate(-1.5deg)}
+.ideas .pol:nth-child(even){transform:rotate(1.5deg)}
+.wide{margin-top:26px;background:#fff;padding:10px;border-radius:22px;box-shadow:0 14px 34px -22px rgba(23,23,25,.4)}
+.wide img{border-radius:14px}
+
+/* team */
+.people{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:40px}
+.person{border-radius:26px;padding:28px}
+.person .av{width:56px;height:56px;font-size:22px}
+.person h3{margin-top:16px}
+.person .role{font:500 13px var(--mono);margin-top:4px;opacity:.8}
+.person ul{padding-left:18px;margin:14px 0 0;font-size:15.5px}
+.person li+li{margin-top:6px}
+
+/* links */
+.links{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:40px}
+.links a,.links div{display:flex;flex-direction:column;gap:6px;text-decoration:none;border-radius:22px;padding:24px;background:#fff;box-shadow:0 14px 34px -22px rgba(23,23,25,.4);min-height:150px}
+.links a:hover{transform:translateY(-2px)}
+.links b{font:700 1.25rem var(--disp)}
+.links span{font-size:15px;color:var(--muted)}
+.links .go{margin-top:auto;font-weight:600;color:var(--coral)}
+
+/* refs */
+.refs{margin:30px 0 0;padding-left:20px;font-size:15px;color:#3a3834;max-width:90ch}
+.refs li+li{margin-top:10px}
+footer{background:var(--ink);color:var(--paper);padding:56px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:end}
+footer p{opacity:.65;font-size:15px}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap">
+    <a href="#hero" class="logo" aria-label="plore, back to top">plore<i></i></a>
+    <nav aria-label="Sections">
+      <a href="#overview"><span>Overview</span></a>
+      <a href="#setting"><span>Setting</span></a>
+      <a href="#idea"><span>Idea</span></a>
+      <a href="#talk"><span>Talk</span></a>
+      <a href="#prototype"><span>Prototype</span></a>
+      <a href="#session"><span>Live session</span></a>
+      <a href="#reflection"><span>Evaluation</span></a>
+      <a href="#process"><span>Process</span></a>
+      <a href="#team"><span>Team</span></a>
+      <a href="#links"><span>Links</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 Q120 20 200 40 T400 60 L400 120 L0 120Z"/>
+    <path opacity=".55" d="M0 60 L18 52 L30 58 L44 40 L58 48 L70 30 L84 46 L100 38 L112 50 L130 44 L150 55 L170 48 L190 54 L210 46 L232 52 L252 40 L272 50 L290 32 L306 46 L322 38 L340 50 L360 42 L380 52 L400 46 L400 120 L0 120Z"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <span class="note">same people.<br>more stories.</span>
+      <div class="mark" aria-label="plore">plore<i></i></div>
+      <h1>A weekly bucket list of real-world challenges for your friend group.</h1>
+      <p class="sub">Group 4’s project for COGS 123, Social Computing. We designed, built and play-tested plore: an app where the phone coordinates the plan and the friendship happens offline.</p>
+      <ul class="team">
+        <li><span class="av" style="background:#ff684a;color:#fff">T</span>Thayer Bernier</li>
+        <li><span class="av" style="background:#bdaaff;color:#171719">S</span>Shiyo Ohashi</li>
+        <li><span class="av" style="background:#e5ff65;color:#171719">A</span>Adwin Sujin</li>
+      </ul>
+      <div class="btns">
+        <a class="btn coral" href="#prototype">Try the prototype ↓</a>
+        <a class="btn ghost" href="#links">Slides, talk &amp; code</a>
+      </div>
+    </div>
+    <div class="phones" aria-label="Three screens from the plore prototype">
+      <div class="phone p1"><img src="img/app-crew.jpg" alt="Crew leaderboard with a podium for Jordan, Leo and Tess"></div>
+      <div class="phone p2"><img src="img/app-home.jpg" alt="Home screen: Your week just dropped, with five challenges"></div>
+      <div class="phone p3"><img src="img/app-memories.jpg" alt="Memories: completed challenges saved as polaroids"></div>
+      <span class="sticky">go outside.</span>
+    </div>
+  </div>
+</section>
+
+<div class="jump" aria-label="Quick links">
+  <div class="wrap">
+    <a href="#prototype"><b>Prototype</b><span>Seven screens and the full app flow</span></a>
+    <a href="#session"><b>Live session</b><span>A 15-minute quest round run in class</span></a>
+    <a href="#talk"><b>Recorded talk</b><span>Our 5-minute final presentation</span></a>
+    <a href="#reflection"><b>Evaluation</b><span>What testing taught us</span></a>
+    <a href="#team"><b>Team</b><span>Who did what</span></a>
+  </div>
+</div>
+
+<section id="overview">
+  <div class="wrap">
+    <p class="kick">Overview</p>
+    <h2>Make it happen,<br>not just post it<span class="dot">.</span></h2>
+    <p class="lede">Most social apps are built for documenting experiences after they happen. plore is built to make them happen in the first place. Every Monday a crew of friends gets a short bucket list tuned to what they’re into and how busy they are. They do the challenges together or on their own, snap photo proof, earn XP for everyone in the shot, and at the end of the season get a recap of everything they did.</p>
+    <dl class="glance">
+      <div class="card"><dt>Social setting</dt><dd>Small friend groups: roommates, classmates, long-distance friends with different schedules who want more real time together.</dd></div>
+      <div class="card"><dt>Problem</dt><dd>Keeping everyone taking part week after week, without the group plan starting to feel like homework.</dd></div>
+      <div class="card"><dt>What we built</dt><dd>A working phone-first web app (React + Vite) and a live classroom version synced through Supabase for a room of about 15 people.</dd></div>
+      <div class="card"><dt>How we tested it</dt><dd>Two in-class playtests with timed quest rounds, photo proof judged by a Wizard-of-Oz “AI referee”, and a survey after each (23 responses).</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="talk" style="padding-top:0">
+  <div class="wrap">
+    <div class="talk">
+      <div>
+        <p class="kick">Recorded talk</p>
+        <h3 class="talkh">Our final presentation, in under five minutes.</h3>
+        <p class="prose" style="margin-top:12px">The setting, the idea, the prototype, what our evaluation showed and how we iterated in weeks 8 to 10. This page goes deeper on each.</p>
+      </div>
+      <video controls preload="metadata" playsinline poster="img/talk-poster.jpg" src="talk.mp4" aria-label="Recorded final presentation, 4 minutes 47 seconds"></video>
+    </div>
+  </div>
+</section>
+
+<section id="setting" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <p class="kick">Social setting</p>
+      <h2>Different schedules.<br>Same crew<span class="dot">.</span></h2>
+      <p class="lede">Our setting is small groups of friends who want to spend more meaningful time together but run on different schedules, interests and routines. plore links the group’s digital space to things they do in the world: on campus, at coffee shops and gyms, outdoors, at restaurants.</p>
+      <div class="glance" style="margin-top:30px">
+        <div><dt>Who</dt><dd>Close friend groups, roommates, classmates, friends who moved apart.</dd></div>
+        <div><dt>Where</dt><dd>Campus and everyday places: the library, the dining hall, a park.</dd></div>
+        <div><dt>How</dt><dd>Choose challenges, complete them, share proof, compete and celebrate.</dd></div>
+      </div>
+      <p class="quote">“The phone coordinates the experience. The friendship happens in the real world.”</p>
+    </div>
+    <div class="stack-pols">
+      <div class="phone"><img src="img/app-build.jpg" alt="Build your week: choose modes, craziness and workload" loading="lazy"></div>
+      <div class="phone"><img src="img/app-capture.jpg" alt="Completing a challenge: Start a conversation while waiting in line, +120 XP" loading="lazy"></div>
+      <span class="sticky">plan less. do more.</span>
+    </div>
+  </div>
+</section>
+
+<section id="challenge" style="padding-top:0">
+  <div class="wrap">
+    <p class="kick">Challenge &amp; opportunity</p>
+    <h2>Keep the crew playing<span class="dot">.</span></h2>
+    <div class="duo">
+      <div class="dark">
+        <p class="k">Key challenge</p>
+        <h3>Sustaining engagement while coordinating group participation.</h3>
+        <p>On most social media people take part alone, by scrolling. Our challenge is getting friends with different schedules, interests and levels of commitment to join in consistently, without the experience turning into an obligation.</p>
+      </div>
+      <div class="coralbox">
+        <p class="k">Key opportunity</p>
+        <h3>Turning social connection into collective action.</h3>
+        <p>Platforms reward the post after the fact. plore rewards the outing: personalized challenges, shared goals, friendly competition, and memories that pile up across a season.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="idea" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <p class="kick">The idea &amp; how it’s new</p>
+      <h2>A weekly bucket list<br>for your crew<span class="dot">.</span></h2>
+      <div class="prose" style="margin-top:22px">
+        <p>plore started from TikTok’s <b>24-hour challenge trend</b>, where friend groups race through a list of spontaneous dares. We kept the energy and fixed what made it a one-off: the list is generated for each crew from its <b>modes</b> (Social, Academic, Health, Wildcard), its <b>craziness</b> (Chill, Spicy, Unhinged) and that week’s <b>workload</b> (Light, Normal, Exam week), and it renews every Monday.</p>
+        <p>Completing a challenge takes photo proof. Tagging the friends who were there gives them the XP too, so doing things together pays more than doing them alone. Weekly winners, a season crown and a Wrapped-style recap give the group a reason to keep going.</p>
+      </div>
+      <div class="cmp">
+        <div class="no"><b>Other apps</b><ul><li>Share experiences after they happen</li><li>Generic challenges</li><li>Individual goals</li></ul></div>
+        <div class="yes"><b>plore<span class="dot">.</span></b><ul><li>Gets experiences to happen</li><li>Challenges tuned to workload, goals and the group</li><li>Collective and individual goals</li></ul></div>
+      </div>
+    </div>
+    <div class="tik">
+      <figure class="pol"><img src="img/tiktok-1.jpg" alt="TikTok 24-hour challenge list video" loading="lazy"></figure>
+      <figure class="pol"><img src="img/tiktok-2.jpg" alt="TikTok '5 dudes 24 hours' challenge video" loading="lazy"></figure>
+      <p class="hand">the inspiration ↑</p>
+    </div>
+  </div>
+</section>
+
+<section id="prototype" class="proto">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="kick">The prototype</p>
+        <h2>It’s live. Try it<span class="dot">.</span></h2>
+      </div>
+    </div>
+    <p class="lede">A working, phone-first prototype rather than clickable mock-ups. We wanted people to hold a real phone, see their crew’s week and take a real photo. Everything runs in the browser and saves on the device; demo friends simulate a crew that’s mid-season.</p>
+    <div class="play">
+      <div class="live"><iframe id="app" src="app/index.html" title="plore, playable prototype" loading="lazy"></iframe></div>
+      <div>
+        <h3>You’re Alex, four weeks into a season.</h3>
+        <p class="prose" style="margin-top:10px">This is the real app, dropped into a sample crew. Everything you do stays in your browser. Three things to try:</p>
+        <ol class="try">
+          <li><b>Finish a challenge.</b> Tap one on Home, press the button to complete it, tag who was there and post it to Memories. Some ask for photo proof; the camera is off in this embed, so upload any picture.</li>
+          <li><b>Check the standings.</b> Open Crew to see the podium and how far you are behind first place.</li>
+          <li><b>Watch the recap.</b> Open Memories and press Play recap for the season story.</li>
+        </ol>
+        <div class="btns"><button class="btn coral" id="appnew" type="button">Start with a new crew</button><button class="btn ghost" id="appdemo" type="button">Reset the sample crew</button></div>
+        <p class="sm" style="margin-top:16px">Friends’ activity and purchases are simulated. Saving the recap to your device doesn’t work in this embed.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap head-row" style="margin-top:56px"><h3>Every screen at a glance</h3>
+      <div class="galnav"><button id="prev" aria-label="Previous screen">←</button><button id="next" aria-label="Next screen">→</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Prototype screens, scroll sideways"></div>
+  <div class="wrap">
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section id="session" class="session">
+  <div class="wrap">
+    <p class="kick">Prototyping session</p>
+    <h2>Fifteen minutes.<br>One building. Go<span class="dot">.</span></h2>
+    <p class="lede">We ran plore live with our class. Crews of three to five raced around York Hall to finish photo quests while a projector showed the score.</p>
+    <ol class="steps" id="steps"></ol>
+    <div class="levels" id="levels"></div>
+    <div class="woz">
+      <div>
+        <h3>A Wizard-of-Oz “AI referee”</h3>
+        <p>Players thought an AI judged their photos. Behind the scenes, we approved each one by hand or with Claude, and sent rejects back with a reason.</p>
+      </div>
+      <div>
+        <h3>Rules that get everyone playing</h3>
+        <p>Some quests need the whole crew in the shot, others can be done solo, and a crew earns a bonus once every member has contributed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reflection">
+  <div class="wrap">
+    <p class="kick">Evaluation</p>
+    <h2>What testing taught us<span class="dot">.</span></h2>
+    <p class="lede">We playtested plore with classmates twice and surveyed players after each round: 12 responses after the first playtest on Nov 20, and 11 after the second, following our week 8–10 changes. Between the two, the app got much easier to understand, and fewer people said they’d use it with their own friends.</p>
+
+    <div class="score">
+      <div class="card">
+        <h3>Easy to understand</h3>
+        <p class="sm">Rated 1 or 2 on a 5-point scale, where 1 is very easy</p>
+        <div class="pair">
+          <div><span>Playtest 1</span><i style="width:66.7%;background:#bdaaff"></i><b>67%</b></div>
+          <div><span>Playtest 2</span><i style="width:100%;background:#ff684a"></i><b>100%</b></div>
+        </div>
+        <p class="note">8 of 12, then 11 of 11.</p>
+      </div>
+      <div class="card">
+        <h3>Would use it with their own friends</h3>
+        <p class="sm">“Would you use this for your own friend groups?” Yes</p>
+        <div class="pair">
+          <div><span>Playtest 1</span><i style="width:83.3%;background:#bdaaff"></i><b>83%</b></div>
+          <div><span>Playtest 2</span><i style="width:54.5%;background:#ff684a"></i><b>55%</b></div>
+        </div>
+        <p class="note">10 of 12, then 6 of 11.</p>
+      </div>
+      <div class="card">
+        <h3>How challenges should be made</h3>
+        <p class="sm">Playtest 2, 11 responses</p>
+        <div class="pair">
+          <div><span>Generated prompts we can tailor</span><i style="width:72.7%;background:#ff684a"></i><b>73%</b></div>
+          <div><span>Prompts we choose from</span><i style="width:18.2%;background:#bdaaff"></i><b>18%</b></div>
+          <div><span>Create our own</span><i style="width:9.1%;background:#171719"></i><b>9%</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finds">
+      <div class="card">
+        <span class="fn" style="background:#ff684a;color:#fff">1</span>
+        <h3>Clear rules matter more than clever ones.</h3>
+        <p>After the first round, people told us the scoring was hard to read: <q>you had to be careful with the instructions to see what gets u the points</q>, and they asked for <q>more clear instructions on what needs to be part of the [photo] to make it meet requirements.</q> Players even used hand signals in their photos for the AI judging.</p>
+        <p><b>What we changed:</b> each quest now lists exactly what the photo has to show, and we fixed the AI interaction and grading so a rejection comes back with a reason. In the second round, every respondent rated plore easy to understand. The friction that remained was the referee itself: the only two answers to “If difficult, why?” were <q>Ai</q> and <q>Just the AI being picky.</q></p>
+      </div>
+      <div class="card">
+        <span class="fn" style="background:#bdaaff;color:#171719">2</span>
+        <h3>People want both: solo and together.</h3>
+        <div class="bars">
+          <div><span>A mix of both</span><i style="width:56.5%;background:#ff684a"></i><b>13</b></div>
+          <div><span>With friends: a collective goal</span><i style="width:39.1%;background:#bdaaff"></i><b>9</b></div>
+          <div><span>Individual: everyone does their own</span><i style="width:4.3%;background:#171719"></i><b>1</b></div>
+        </div>
+        <p class="note">Both playtests, 23 responses.</p>
+        <p>Almost no one wanted to play alone, but schedules get in the way of playing together: <q>friend group schedules can be really different and if they’re not able to complete the challenges each week it could discourage them to continue.</q> One player simply asked for <q>more individual tasks.</q></p>
+        <p><b>What we changed:</b> we added individual tasks alongside the group ones, so anyone can score for the crew on their own time.</p>
+      </div>
+      <div class="card">
+        <span class="fn" style="background:#e5ff65;color:#171719">3</span>
+        <h3>Leaderboards cut both ways.</h3>
+        <blockquote>“Seeing other groups jump ahead when we were stuck on the same prompt was very demotivating because we felt like we could never catch up.”</blockquote>
+        <p>Another player expected the same in everyday use: <q>maybe if i am too much behind i would also become discouraged.</q> Festinger’s social comparison theory says people judge their own progress against others. The scoreboard pushed crews on while they were close and discouraged them once the gap felt permanent.</p>
+        <p><b>What it means for plore:</b> compare within a crew of friends rather than against everyone, and reset the board every week so no one is out of it for long.</p>
+      </div>
+      <div class="card">
+        <span class="fn" style="background:#171719;color:#f8f6f0">4</span>
+        <h3>The room made it work.</h3>
+        <blockquote>“I think it worked b/c it was done at a specific chunk of time where everyone was already in the room. If all of my groups were not together, I would be less inclined to participate.”</blockquote>
+        <p>That is the clearest explanation for the drop in people who’d use it with their own friends. The reasons people gave for “no” were about real life, not the app: <q>Not enough time</q>, <q>Where this would take place</q>, <q>I feel like most of my friend wouldn’t be into [it]</q>, and <q>it’s very similar to tiktok.</q> One player worried about crews falling apart: <q>There shd be options if ppl leave suddenly.</q></p>
+      </div>
+    </div>
+
+    <div class="wants">
+      <div>
+        <h3>What people wish they did more with friends</h3>
+        <p class="sm">“What types of activities would you want to do with your friends but don’t usually get around to doing?” (11 answers)</p>
+        <ul class="chips"><li>Exploring San Diego and campus</li><li>Going to the beach</li><li>Eating out, grabbing food</li><li>Trying new sports</li><li>Basketball games</li><li>Dinner parties and game nights</li><li>Trying new places</li><li>The big trip everyone talks about</li><li>Getting out of their comfort zone</li></ul>
+        <p class="sm" style="margin-top:14px">Several players also wanted plore to help them <b>meet new people</b>, not just see the friends they already have: <q>More ways to meet new people</q>, <q>could be used as a good icebreaker.</q></p>
+      </div>
+      <div>
+        <h3>What would make it a habit</h3>
+        <p class="sm">Notifications people wanted (playtest 1, 12 responses)</p>
+        <div class="bars">
+          <div><span>Someone completed a challenge</span><i style="width:66.7%;background:#ff684a"></i><b>8</b></div>
+          <div><span>Weekly recap</span><i style="width:50%;background:#bdaaff"></i><b>6</b></div>
+          <div><span>Someone commented</span><i style="width:50%;background:#bdaaff"></i><b>6</b></div>
+          <div><span>Daily activity suggestions</span><i style="width:50%;background:#bdaaff"></i><b>6</b></div>
+          <div><span>Daily recap</span><i style="width:16.7%;background:#171719"></i><b>2</b></div>
+        </div>
+        <p class="sm" style="margin-top:14px">In their own words: challenges <q>tailored to each user</q> that fit <q>my personal goals in life</q>, <q>some kind of reward</q>, and proof that it actually <q>encouraged our friend group to hang out more.</q></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="theory" class="theory">
+  <div class="wrap">
+    <p class="kick">Connecting to the literature</p>
+    <h2>Will it reach<br>critical mass<span class="dot">?</span></h2>
+    <div class="cm">
+      <div class="prose">
+        <p>Markus (1987) argues that a social tool only takes off once enough of the people you care about use it. For plore, that isn’t a whole campus. It’s <b>one crew of three to five friends</b>.</p>
+        <p>That makes critical mass easy to reach and easy to lose: one group chat can start a crew, but one friend quitting can stall it. So plore shares XP with everyone tagged, eases off in exam weeks and starts fresh each season.</p>
+        <p>We don’t think that’s enough yet. plore worked as an event, with everyone in one room, but only 55% of players in the second round would use it with their own friends. Without a set time and place, someone still has to get the whole group going.</p>
+      </div>
+      <div class="curve">
+        <svg viewBox="0 0 420 260" role="img" aria-label="An S-shaped adoption curve. Below the critical mass point, crew activity fizzles; above it, activity sustains itself.">
+          <line x1="40" y1="220" x2="400" y2="220" stroke="#171719" stroke-width="1.5"/>
+          <line x1="40" y1="20" x2="40" y2="220" stroke="#171719" stroke-width="1.5"/>
+          <path d="M40 214 C140 212 170 200 200 140 S 300 34 400 30" fill="none" stroke="#ff684a" stroke-width="4" stroke-linecap="round"/>
+          <line x1="196" y1="20" x2="196" y2="220" stroke="#171719" stroke-dasharray="4 5" opacity=".5"/>
+          <circle cx="196" cy="148" r="7" fill="#e5ff65" stroke="#171719" stroke-width="2"/>
+          <text x="204" y="176" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="15" fill="#171719">critical mass</text>
+          <text x="50" y="176" font-family="DM Sans" font-size="13" fill="#5f5c56">fizzles: 1–2 active</text>
+          <text x="278" y="98" font-family="DM Sans" font-size="13" fill="#5f5c56">sustains: whole crew</text>
+          <text x="220" y="244" font-family="DM Sans" font-size="13" fill="#5f5c56" text-anchor="middle">friends in the crew who are playing →</text>
+          <text x="22" y="120" font-family="DM Sans" font-size="13" fill="#5f5c56" text-anchor="middle" transform="rotate(-90 22 120)">value to each member →</text>
+        </svg>
+        <p>An illustration of Markus’s argument applied to a single crew, not measured data.</p>
+      </div>
+    </div>
+    <div class="concepts" id="concepts"></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <p class="kick">Process</p>
+    <h2>How we got here<span class="dot">.</span></h2>
+    <ol class="tl" id="tl"></ol>
+    <div class="ideas">
+      <figure class="pol"><img src="img/ideation-notes.jpg" alt="Handwritten brainstorm notes on friend-group challenges" loading="lazy"><figcaption>the first brainstorm.</figcaption></figure>
+      <figure class="pol"><img src="img/ideation-sketch.jpg" alt="Paper sketches of app screens and a frog mascot" loading="lazy"><figcaption>paper sketches.</figcaption></figure>
+      <figure class="pol"><img src="img/ideation-gaem.jpg" alt="GAEM app mock-ups with the Ferday mascot" loading="lazy"><figcaption>GAEM, with Ferday.</figcaption></figure>
+      <figure class="pol"><img src="img/ideation-mascot.jpg" alt="Synd mascot concept sheet" loading="lazy"><figcaption>Synd mascot concept.</figcaption></figure>
+    </div>
+    <div class="wide"><img src="img/moodboard.jpg" alt="Moodboard of receipts, stamped letterforms and posters" loading="lazy"></div>
+    <div class="grid2" style="margin-top:26px">
+      <div class="wide" style="margin:0"><img src="img/receipts.jpg" alt="Receipt-style app mock-ups and a printed weekly recap" loading="lazy"></div>
+      <div class="card">
+        <h3>From receipts to recaps</h3>
+        <p class="prose" style="margin-top:10px">An early version printed your week like a receipt, with finished challenges crossed out. That idea became plore’s season recap.</p>
+        <div style="display:flex;gap:18px;align-items:center;margin-top:22px;flex-wrap:wrap">
+          <img src="img/logo-icon.png" alt="plore app icon: a white p with a sparkle on coral" width="88" height="88" style="border-radius:28%;box-shadow:0 18px 40px -18px rgba(255,104,74,.7)">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team" style="background:#fff">
+  <div class="wrap">
+    <p class="kick">Team</p>
+    <h2>Who did what<span class="dot">.</span></h2>
+    <p class="lede">We did the research, made the slides and presented as a team. Shiyo started the concept, and Thayer built the prototypes.</p>
+    <div class="people">
+      <div class="person" style="background:#ff684a;color:#fff">
+        <span class="av" style="background:#fff;color:#ff684a">T</span>
+        <h3>Thayer Bernier</h3>
+        <ul><li>Vibe coded the prototypes</li><li>Research</li><li>Slides and final presentation</li></ul>
+      </div>
+      <div class="person" style="background:#bdaaff">
+        <span class="av" style="background:#171719;color:#bdaaff">S</span>
+        <h3>Shiyo Ohashi</h3>
+        <ul><li>Initial ideation and concepts</li><li>Research</li><li>Slides and final presentation</li></ul>
+      </div>
+      <div class="person" style="background:#e5ff65">
+        <span class="av" style="background:#171719;color:#e5ff65">A</span>
+        <h3>Adwin Sujin</h3>
+        <ul><li>Research</li><li>Slides and final presentation</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="links" style="background:var(--lime)">
+  <div class="wrap">
+    <p class="kick" style="color:#3d3b37">Slides, talk &amp; prototype</p>
+    <h2>Everything, in one place<span class="dot">.</span></h2>
+    <div class="links">
+      <a href="https://docs.google.com/presentation/d/1aaJ7dbWDueXS_MFhtFFUm9scIGgZrj3nq2q3haYEG3s/edit"><b>Final slides</b><span>The full presentation deck.</span><span class="go">Open in Google Slides ↗</span></a>
+      <a href="#talk"><b>Recorded talk</b><span>Our final presentation, 4 min 47 s.</span><span class="go">Watch on this page ↑</span></a>
+      <a href="#prototype"><b>Live prototype</b><span>The phone app, playable on this page.</span><span class="go">Try it ↑</span></a>
+      <a href="https://github.com/f1ip/plore"><b>Source code</b><span>The app and the live classroom demo, with instructions to run them.</span><span class="go">github.com/f1ip/plore ↗</span></a>
+      <a href="https://github.com/f1ip/plore/tree/main/src/pitch"><b>Phase 1 pitch site</b><span>The code for our first pitch, built as a web page with the prototype embedded.</span><span class="go">View on GitHub ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="refs" style="padding-top:72px">
+  <div class="wrap">
+    <p class="kick">References</p>
+    <h3>Works cited</h3>
+    <ol class="refs">
+      <li>Festinger, L. (1954). A theory of social comparison processes. <i>Human Relations</i>, 7(2), 117–140.</li>
+      <li>Grudin, J. (1994). Groupware and social dynamics: eight challenges for developers. <i>Communications of the ACM</i>, 37(1), 92–105.</li>
+      <li>Jurgens, D., et al. (2017). An analysis of individuals’ behavior change in online groups.</li>
+      <li>Markus, M. L. (1987). Toward a “critical mass” theory of interactive media: universal access, interdependence and diffusion. <i>Communication Research</i>, 14(5), 491–511.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a href="#hero" class="logo" style="font-size:34px">plore<i></i></a></div>
+    <p>Group 4 · COGS 123 Social Computing · Thayer Bernier, Shiyo Ohashi, Adwin Sujin</p>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>s;
+const screens=[
+ ['app-welcome','Welcome','Create a crew or join one with a six-letter code.'],
+ ['app-build','Build your week','Pick modes, craziness, workload and how many challenges.'],
+ ['app-home','Your week just dropped','Five tailored challenges, XP, rank and progress for the crew.'],
+ ['app-capture','Complete a challenge','Snap proof, add a caption and place, tag who was there.'],
+ ['app-crew','Crew leaderboard','Weekly, season and all-time standings, with a podium.'],
+ ['app-memories','Memories','Every completed challenge saved as a polaroid.'],
+ ['app-recap','Season recap','A Wrapped-style story and a shareable season card.']
+];
+document.getElementById('gal').innerHTML=screens.map(([f,t,d])=>`<figure><div class="phone"><img src="img/${f}.jpg" alt="plore screen: ${t}" loading="lazy"></div><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('');
+const feats=[
+ ['#ff684a','#fff','Tailored weekly lists','Generated from the crew’s modes, craziness and workload; reroll, pull from a challenge bank, or write your own.'],
+ ['#bdaaff','#171719','Proof and shared credit','Live camera or upload for proof; everyone tagged in the photo earns the XP.'],
+ ['#e5ff65','#171719','Competition with a finish line','Weekly winners, a season crown and awards like MVP, Social Butterfly and Touched Grass.'],
+ ['#171719','#f8f6f0','Memories that last','Polaroid archive, leveled achievements, and a season recap video and card.'],
+ ['#ff684a','#fff','Many crews','Join as many groups as you like; each has its own week and leaderboard.'],
+ ['#bdaaff','#171719','A business model','plore+ group pass, one-off recaps, and club and campus plans for orgs.']
+];
+document.getElementById('feat').innerHTML=feats.map(([bg,fg,t,d],i)=>`<div class="card"><span class="n" style="background:${bg};color:${fg}">${i+1}</span><div><b>${t}</b><p>${d}</p></div></div>`).join('');
+const steps=[
+ ['Start','Join and find your crew','Scan a QR code, then look for phones showing your team color.'],
+ ['15 min','Race through photo quests','Every approved photo earns XP, and surprise flash quests pay a bonus.'],
+ ['End','See the results','Final standings, a photo recap and a short survey.']
+];
+document.getElementById('steps').innerHTML=steps.map(([t,b,p])=>`<li><span class="t">${t}</span><div><b>${b}</b><p>${p}</p></div></li>`).join('');
+const levels=[
+ ['100','Easy','“crew reflection selfie”'],
+ ['200','Medium','“split one snack with the whole crew”'],
+ ['400','Hard','“get 5 strangers in your crew photo”']
+];
+document.getElementById('levels').innerHTML=levels.map(([x,l,q])=>`<div><div class="xp">${x}<small> XP · ${l}</small></div><p class="q">${q}</p></div>`).join('');
+const concepts=[
+ ['Critical mass','Markus, 1987','A social tool pays off only when enough of your contacts use it.','the group that matters is one crew, so every feature should help one keen friend bring in the rest.'],
+ ['Social comparison','Festinger, 1954','People judge their progress by comparing themselves with others.','the leaderboard discouraged a crew that fell too far behind.'],
+ ['Behavior in groups','Jurgens et al., 2017','How individuals change their behavior in online groups.','active friends can pull others in, and a quiet crew can drag motivation down.'],
+ ['Who does the work','Grudin, 1994','Group tools fail when the people doing extra work aren’t the ones who benefit.','one friend has to organize the crew, so shared XP and recaps need to pay them back.']
+];
+document.getElementById('concepts').innerHTML=concepts.map(([t,s,p,i])=>`<div class="card"><h3>${t}</h3><p class="src">${s}</p><p>${p}</p><p class="in"><b>In plore:</b> ${i}</p></div>`).join('');
+const tl=[
+ ['#ff684a','#fff','Ideation','Brainstorms, paper sketches and early concepts, including two mascots and a receipt app.'],
+ ['#bdaaff','#171719','Concept and pitch','We chose weekly challenges for friend groups, set the look and pitched it in Phase 1.'],
+ ['#e5ff65','#171719','Prototype','A working phone app, then a live version for a whole classroom.'],
+ ['#171719','#f8f6f0','Playtest and iterate','Two class playtests, with solo tasks and clearer AI grading added along the way.']
+];
+document.getElementById('tl').innerHTML=tl.map(([bg,fg,h,p],i)=>`<li><span class="b" style="background:${bg};color:${fg}">${i+1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+
+const load=h=>{const o=document.getElementById('app'),n=o.cloneNode();n.loading='eager';n.src='app/index.html'+h;o.replaceWith(n)};
+document.getElementById('appnew').addEventListener('click',()=>load('#new'));
+document.getElementById('appdemo').addEventListener('click',()=>load('#demo'));
+const gal=document.getElementById('gal');
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+26),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+const hdr=document.getElementById('top');
+const hero=document.getElementById('hero');
+const heroObs=new IntersectionObserver(([e])=>hdr.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'});
+heroObs.observe(hero);
+const links=[...hdr.querySelectorAll('nav a')];
+const secObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)secObs.observe(s)});
+}
+</script>
+</body>
+</html>

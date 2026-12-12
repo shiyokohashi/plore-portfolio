@@ -1,0 +1,31 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 2fb35dd..70b2244 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -27,7 +27,7 @@ function Game() {
+   const tick = useStore((s) => s.tick)
+   useLevelUps()
+ 
+-  useEffect(() => window.scrollTo({ top: 0 }), [])
++  useEffect(() => { window.scrollTo({ top: 0 }) }, [])
+ 
+   // Keep the week, season and crew activity current while the app is open.
+   useEffect(() => {
+diff --git a/src/lib/store.ts b/src/lib/store.ts
+index c96daf8..b9bd500 100644
+--- a/src/lib/store.ts
++++ b/src/lib/store.ts
+@@ -179,9 +179,10 @@ function demoCast(seed: number, count: number): Member[] {
+ }
+ 
+ const idbStorage: StateStorage = {
+-  getItem: async (name) => (await get<string>(name)) ?? null,
+-  setItem: (name, value) => set(name, value),
+-  removeItem: (name) => del(name),
++  // Embedded copy: keep playing in memory if the host blocks storage.
++  getItem: async (name) => { try { return (await get<string>(name)) ?? null } catch { return null } },
++  setItem: async (name, value) => { try { await set(name, value) } catch { /* in memory only */ } },
++  removeItem: async (name) => { try { await del(name) } catch { /* in memory only */ } },
+ }
+ 
+ const seedFrom = (s: string) => [...s].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619), 2166136261)
